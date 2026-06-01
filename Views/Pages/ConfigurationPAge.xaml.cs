@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using TSWAnnounce.ViewModels;
 
 namespace TSWAnnounce.Views.Pages
 {
@@ -20,9 +21,10 @@ namespace TSWAnnounce.Views.Pages
     /// </summary>
     public partial class ConfigurationPage : Page
     {
-        public ConfigurationPage()
+        public ConfigurationPage(ConfigurationViewModel vm)
         {
             InitializeComponent();
+            DataContext = vm;
         }
     }
 }

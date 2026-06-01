@@ -1,0 +1,29 @@
+﻿<Page x:Class="TSWAnnounce.Views.Pages.DebugPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+      Title="Configuration"
+      Margin="24"
+      >
+    <Grid VerticalAlignment="Stretch">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="300"/>
+        </Grid.RowDefinitions>
+
+        <ui:TextBlock Grid.Row="0" Margin="0,0,0,10" Text="Debug" FontSize="24" HorizontalAlignment="Left" VerticalAlignment="Top" FontTypography="Title" Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}"/>
+        <ui:TextBlock Grid.Row="1" Margin="0,0,0,10" Text="This page can be used to view program data, and information extracted from TSW live. It's here mostly to provide useful debugging information, but has been left in for troubleshooting purposes. This page is read-only and no changes can be made to data shown." FontTypography="Body" Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}"/>
+        
+        <ui:DataGrid Grid.Row="2" ItemsSource="{Binding TswDataList}" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Key" Binding="{Binding Key}" Width="*"/>
+                <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*"/>
+            </DataGrid.Columns>
+        </ui:DataGrid>
+        <wv2:WebView2 Grid.Row="3" x:Name="MapView" MinHeight="300" Source="https://www.openstreetmap.org/export/embed.html?bbox=25,25,-25,-25&amp;layer=mapnik" />
+    </Grid>
+</Page>

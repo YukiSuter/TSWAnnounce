@@ -5,7 +5,7 @@
         xmlns:pages="clr-namespace:TSWAnnounce.Views.Pages"
         Title="TSWAnnounce" Height="600" Width="900"
         ExtendsContentIntoTitleBar="True">
-
+    
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -19,16 +19,24 @@
                            PaneDisplayMode="LeftMinimal"
                            IsBackButtonVisible="Collapsed">
             <ui:NavigationView.MenuItems>
-                <ui:NavigationViewItem Content="Dashboard"
+                <ui:NavigationViewItem Content="Home"
                                        Icon="{ui:SymbolIcon Home24}"
-                                       TargetPageType="{x:Type pages:DashboardPage}"/>
+                                       TargetPageType="{x:Type pages:HomePage}"/>
+                <ui:NavigationViewItem Content="Start"
+                                       Icon="{ui:SymbolIcon Play24}"
+                                       TargetPageType="{x:Type pages:StartPage}"/>
             </ui:NavigationView.MenuItems>
             <ui:NavigationView.FooterMenuItems>
+                <ui:NavigationViewItem Content="Debug"
+                                       Icon="{ui:SymbolIcon DataUsageToolbox20}"
+                                       TargetPageType="{x:Type pages:DebugPage}"/>
                 <ui:NavigationViewItem Content="Configuration"
                                        Icon="{ui:SymbolIcon Settings24}"
                                        TargetPageType="{x:Type pages:ConfigurationPage}"/>
             </ui:NavigationView.FooterMenuItems>
         </ui:NavigationView>
+
+        <ui:ContentDialogHost x:Name="RootContentDialog" Grid.Row="1"/>
 
     </Grid>
 </ui:FluentWindow>

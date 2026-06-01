@@ -9,13 +9,32 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="res\images\logos\TSAnnounce_initial.png" />
+    <None Remove="Views\Pages\TSAnnounce_initial.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3967.48" />
     <PackageReference Include="WPF-UI" Version="4.3.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="Views\Pages\DebugPage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Views\Pages\ConfigurationPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Views\Pages\StartPage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="res\images\logos\TSAnnounce_initial.png" />
+    <Resource Include="Views\Pages\TSAnnounce_initial.png" />
   </ItemGroup>
 
 </Project>

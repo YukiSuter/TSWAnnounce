@@ -1,0 +1,10 @@
+﻿<Page
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" x:Class="TSWAnnounce.Views.Pages.HomePage"
+      Title="Home">
+    <Grid>
+        <TextBlock HorizontalAlignment="Center" Margin="0,98,0,0" TextWrapping="Wrap" Text="Welcome to TSWAnnounce, a utility for playing pre-recorded announcements, and (eventually) simulating a passenger information system." VerticalAlignment="Top" Foreground="White"/>
+        <ui:Image Source="/Views/Pages/TSAnnounce_initial.png" HorizontalAlignment="Center" VerticalAlignment="Top" Height="93" Width="241"/>
+    </Grid>
+</Page>

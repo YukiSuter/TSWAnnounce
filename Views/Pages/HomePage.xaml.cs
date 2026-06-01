@@ -18,9 +18,9 @@ namespace TSWAnnounce.Views.Pages
     /// <summary>
     /// Interaction logic for Page1.xaml
     /// </summary>
-    public partial class DashboardPage : Page
+    public partial class HomePage : Page
     {
-        public DashboardPage()
+        public HomePage()
         {
             InitializeComponent();
         }

@@ -33,6 +33,8 @@ namespace TSWAnnounce
             services.AddSingleton<IContentDialogService, ContentDialogService>();
             services.AddSingleton<HttpClient>();
             services.AddSingleton<TSWDataService>();
+            services.AddSingleton<RouteProfileService>();
+
 
             // Register Models
             services.AddSingleton<AppSettings>(sp =>

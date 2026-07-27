@@ -10,13 +10,16 @@ namespace TSWAnnounce.Models
     public class AudioEntry
     {
         public string FilePath { get; set; } = "";
+        public string Language { get; set; } = "en";
     }
 
-
+    public class StaticAudioEntry : AudioEntry
+    {
+    }
+    
     public class StationAudioEntry : AudioEntry
     {
         public string Context { get; set; } = "default";
-        public string Language { get; set; } = "en";
     }
 
     public class StationProfile

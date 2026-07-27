@@ -10,6 +10,7 @@ using TSWAnnounce.ViewModels;
 using TSWAnnounce.Views.Pages;
 using Wpf.Ui;
 using Wpf.Ui.Abstractions;
+using Wpf.Ui.Appearance;
 
 namespace TSWAnnounce
 {
@@ -54,6 +55,8 @@ namespace TSWAnnounce
 
             // Register MainWindow
             services.AddSingleton<MainWindow>();
+            
+            ApplicationThemeManager.ApplySystemTheme();   // or .ApplySystemTheme()
 
 
             _serviceProvider = services.BuildServiceProvider();

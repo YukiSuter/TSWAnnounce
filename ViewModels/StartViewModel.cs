@@ -54,7 +54,21 @@ namespace TSWAnnounce.ViewModels
             }
         }
 
-        private async void HandleConnectionFailed(string message)
+        private void HandleConnectionFailed(string message)
+        {
+            // Raised from the data service's background polling loop; marshal to the UI thread before touching the dialog service.
+            var dispatcher = System.Windows.Application.Current.Dispatcher;
+            if (dispatcher.CheckAccess())
+            {
+                _ = ShowConnectionFailedDialogAsync(message);
+            }
+            else
+            {
+                dispatcher.InvokeAsync(() => _ = ShowConnectionFailedDialogAsync(message));
+            }
+        }
+
+        private async Task ShowConnectionFailedDialogAsync(string message)
         {
             await _contentDialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions
             {
@@ -62,7 +76,6 @@ namespace TSWAnnounce.ViewModels
                 Content = message,
                 CloseButtonText = "OK"
             });
-
         }
     }
 }

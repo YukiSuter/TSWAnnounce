@@ -50,7 +50,7 @@ namespace TSWAnnounce.Services
             return type switch
             {
                 "static" => root.Deserialize<StaticAudioEntry>(options),
-                "variant" => root.Deserialize<StationAudioEntry>(options),
+                "station" => root.Deserialize<StationAudioEntry>(options),
                 _ => throw new JsonException($"Unknown audio entry type: '{type}'")
             };
         }
